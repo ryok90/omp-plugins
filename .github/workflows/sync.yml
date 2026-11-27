@@ -1,0 +1,47 @@
+# Pins every GitHub-sourced plugin to its latest release: version, ref (tag) and sha.
+name: Sync catalog
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-catalog
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pin plugins to latest releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          catalog=.omp-plugin/marketplace.json
+          for repo in $(jq -r '.plugins[] | select(.source.source == "github") | .source.repo' "$catalog"); do
+            if ! tag=$(gh api "repos/$repo/releases/latest" --jq .tag_name 2>/dev/null); then
+              echo "::warning::$repo has no release; left unchanged"
+              continue
+            fi
+            sha=$(gh api "repos/$repo/commits/$tag" --jq .sha)
+            jq --tab --arg repo "$repo" --arg tag "$tag" --arg sha "$sha" --arg version "${tag#v}" '
+              .plugins |= map(
+                if .source.source == "github" and .source.repo == $repo
+                then .version = $version | .source.ref = $tag | .source.sha = $sha
+                else . end)
+            ' "$catalog" > "$catalog.tmp"
+            mv "$catalog.tmp" "$catalog"
+          done
+      - name: Commit changes
+        run: |
+          if git diff --quiet; then echo "Catalog up to date"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "chore: pin plugins to latest releases"
+          git push
