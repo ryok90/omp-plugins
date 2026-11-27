@@ -11,12 +11,12 @@
 		{
 			"name": "omp-pr-tracker",
 			"description": "Track GitHub PRs opened or pushed to during an omp session",
-			"version": "1.2.0",
+			"version": "1.2.1",
 			"source": {
 				"source": "github",
 				"repo": "ryok90/omp-pr-tracker",
-				"ref": "v1.2.0",
-				"sha": "bd0e326ea9a9f746af14341fb0618956af92d14e"
+				"ref": "v1.2.1",
+				"sha": "34ebf1e0eb8ddd80433e97655cafba944e13a73b"
 			},
 			"author": {
 				"name": "ryok90"
