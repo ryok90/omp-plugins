@@ -1,19 +1,34 @@
 {
 	"name": "ryok90-omp",
-	"owner": { "name": "ryok90", "email": "ryok90@gmail.com" },
-	"metadata": { "description": "ryok90's oh-my-pi (omp) plugins" },
+	"owner": {
+		"name": "ryok90",
+		"email": "ryok90@gmail.com"
+	},
+	"metadata": {
+		"description": "ryok90's oh-my-pi (omp) plugins"
+	},
 	"plugins": [
 		{
 			"name": "omp-pr-tracker",
 			"description": "Track GitHub PRs opened or pushed to during an omp session",
 			"version": "1.0.0",
-			"source": { "source": "github", "repo": "ryok90/omp-pr-tracker", "ref": "main" },
-			"author": { "name": "ryok90" },
+			"source": {
+				"source": "github",
+				"repo": "ryok90/omp-pr-tracker",
+				"ref": "v1.0.0",
+				"sha": "1fcb0a7ff7ef09795725e3ac265f04bc6b16466f"
+			},
+			"author": {
+				"name": "ryok90"
+			},
 			"homepage": "https://github.com/ryok90/omp-pr-tracker",
 			"repository": "https://github.com/ryok90/omp-pr-tracker",
 			"license": "MIT",
 			"category": "development",
-			"keywords": ["github", "pull-requests"]
+			"keywords": [
+				"github",
+				"pull-requests"
+			]
 		}
 	]
 }
